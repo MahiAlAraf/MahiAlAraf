@@ -10,7 +10,7 @@ from pathlib import Path
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 USER = os.environ.get("PROFILE_USER", "MahiAlAraf")
@@ -161,7 +161,8 @@ def portrait_b64(m):
         cache.write_bytes(base64.b64decode(raw))
     elif not raw and cache.exists(): raw = base64.b64encode(cache.read_bytes()).decode()
     if not raw: return None
-    im = Image.open(io.BytesIO(base64.b64decode(raw))).convert("RGB")
+    im = Image.open(io.BytesIO(base64.b64decode(raw)))
+    im = ImageOps.exif_transpose(im).convert("RGB")   # honour phone rotation tags
     tw, th = 408, 425; r = tw / th
     if im.width / im.height > r:
         nw = int(im.height * r); im = im.crop(((im.width - nw) // 2, 0, (im.width - nw) // 2 + nw, im.height))
