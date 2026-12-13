@@ -308,7 +308,7 @@ def readme(m, stamp):
 
 | Contributions (last year) | Current streak | Longest streak | Stars | Repositories |
 | :---: | :---: | :---: | :---: | :---: |
-| **{m['total']}** | **{m['cur']} days** | **{m['longest']} days** | **{m['stars']}** | **{len(m['repos'])}** |
+| **{m['total']}** | **{m['cur']} {'day' if m['cur']==1 else 'days'}** | **{m['longest']} {'day' if m['longest']==1 else 'days'}** | **{m['stars']}** | **{len(m['repos'])}** |
 
 <sub>Top languages</sub><br>
 {top}
