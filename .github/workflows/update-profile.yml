@@ -6,7 +6,7 @@ on:
   workflow_dispatch:              # "Run workflow" button
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/update-profile.yml"]
+    paths: ["scripts/**", "custom-image/**", ".github/workflows/update-profile.yml"]
 
 permissions:
   contents: write

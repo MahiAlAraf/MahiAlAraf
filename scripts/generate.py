@@ -146,12 +146,20 @@ def build_model(d):
 
 # ------------------------------------------------------------------- hero ----
 def portrait_b64(m):
-    raw = m["avatar"]
+    raw = None
+    # 1) A custom image dropped into custom-image/ (hero.jpg, hero.png, ...) wins.
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        f = OUT / "custom-image" / f"hero.{ext}"
+        if f.exists():
+            raw = base64.b64encode(f.read_bytes()).decode(); print("hero image: custom", f.name); break
+    # 2) Otherwise fall back to the live GitHub profile picture.
+    if raw is None:
+        raw = m["avatar"]; print("hero image: GitHub profile picture")
     cache = OUT / "assets" / "avatar-cache.jpg"
-    if raw: 
+    if raw and raw == m["avatar"]: 
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_bytes(base64.b64decode(raw))
-    elif cache.exists(): raw = base64.b64encode(cache.read_bytes()).decode()
+    elif not raw and cache.exists(): raw = base64.b64encode(cache.read_bytes()).decode()
     if not raw: return None
     im = Image.open(io.BytesIO(base64.b64decode(raw))).convert("RGB")
     tw, th = 408, 425; r = tw / th
