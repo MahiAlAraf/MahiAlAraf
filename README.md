@@ -29,7 +29,7 @@
 
 | Contributions (last year) | Current streak | Longest streak | Stars | Repositories |
 | :---: | :---: | :---: | :---: | :---: |
-| **357** | **1 days** | **4 days** | **2** | **4** |
+| **357** | **1 day** | **4 days** | **2** | **4** |
 
 <sub>Top languages</sub><br>
 **C** 57% · **Kotlin** 39% · **Python** 2% · **HTML** 1%
