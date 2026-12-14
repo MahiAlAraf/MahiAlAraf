@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/hero-banner.svg?v=2026121319" alt="Mahi Al Araf - Now Streaming" width="100%"/>
+<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/hero-banner.svg?v=2026121408" alt="Mahi Al Araf - Now Streaming" width="100%"/>
 
 **▶ [GitHub](https://github.com/MahiAlAraf)**
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-building.svg?v=2026121319" alt="Continue building" width="100%"/>
+<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-building.svg?v=2026121408" alt="Continue building" width="100%"/>
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-on-github.svg?v=2026121319" alt="Top on GitHub" width="100%"/>
+<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-on-github.svg?v=2026121408" alt="Top on GitHub" width="100%"/>
 
 </div>
 
@@ -29,7 +29,7 @@
 
 | Contributions (last year) | Current streak | Longest streak | Stars | Repositories |
 | :---: | :---: | :---: | :---: | :---: |
-| **357** | **1 day** | **4 days** | **2** | **4** |
+| **363** | **2 days** | **4 days** | **2** | **4** |
 
 <sub>Top languages</sub><br>
 **C** 57% · **Kotlin** 39% · **Python** 2% · **HTML** 1%
