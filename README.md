@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/hero-banner.svg?v=2026121408" alt="Mahi Al Araf - Now Streaming" width="100%"/>
+<a href="https://github.com/MahiAlAraf"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/hero-banner.svg?v=202612150820" alt="Mahi Al Araf - Now Streaming" width="100%" align="top"/></a>
 
 **▶ [GitHub](https://github.com/MahiAlAraf)**
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-building.svg?v=2026121408" alt="Continue building" width="100%"/>
+<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-header.svg?v=202612150820" alt="Continue building" width="100%" align="top"/><br>
+<a href="https://github.com/MahiAlAraf/cracked-app"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-1.svg?v=202612150820" alt="cracked-app" width="26.35%" align="top"/></a><a href="https://github.com/MahiAlAraf/Fitz"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-2.svg?v=202612150820" alt="Fitz" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/Last-signal"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-3.svg?v=202612150820" alt="Last-signal" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/CODE-QUEST-"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-4.svg?v=202612150820" alt="CODE-QUEST-" width="26.11%" align="top"/></a>
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-on-github.svg?v=2026121408" alt="Top on GitHub" width="100%"/>
+<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-header.svg?v=202612150820" alt="Top on GitHub" width="100%" align="top"/><br>
+<a href="https://github.com/MahiAlAraf/Fitz"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-1.svg?v=202612150820" alt="Fitz" width="26.35%" align="top"/></a><a href="https://github.com/MahiAlAraf/Last-signal"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-2.svg?v=202612150820" alt="Last-signal" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/cracked-app"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-3.svg?v=202612150820" alt="cracked-app" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/CODE-QUEST-"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-4.svg?v=202612150820" alt="CODE-QUEST-" width="26.11%" align="top"/></a>
 
 </div>
 
@@ -29,7 +31,7 @@
 
 | Contributions (last year) | Current streak | Longest streak | Stars | Repositories |
 | :---: | :---: | :---: | :---: | :---: |
-| **363** | **2 days** | **4 days** | **2** | **4** |
+| **364** | **3 days** | **4 days** | **2** | **4** |
 
 <sub>Top languages</sub><br>
 **C** 57% · **Kotlin** 39% · **Python** 2% · **HTML** 1%
