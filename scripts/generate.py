@@ -248,27 +248,49 @@ def blurb(r):
     while measure("i600", s + "...", 9.5) > PW and len(s) > 4: s = s[:-1]
     return s if s == (r.get("description") or "No description yet").strip() else s.rstrip() + "..."
 
-def row_svg(title, sub, repos, ranked):
-    body = ""
-    for i, r in enumerate(repos[:4]):
-        x = X0 + i * (PW + GAP); body += poster(i, x, Y0, r, rank=(i + 1) if ranked else None)
-        if ranked:
-            lang = r.get("language") or "-"
-            body += "\n  " + star(x + 5, Y0 + PH + 20.5, 5.2, WHITE) + text("i800", str(r["stargazers_count"]), x + 15, Y0 + PH + 24, 11, WHITE)
-            body += text("i600", f"·  {lang}", x + 15 + measure("i800", str(r["stargazers_count"]), 11) + 5, Y0 + PH + 24, 10.5, "#9b9b9b")
-            body += "\n  " + text("i600", blurb(r), x, Y0 + PH + 40, 9.5, "#8c8c8c")
-        else:
-            body += f'\n  <rect x="{x}" y="{Y0+PH+9}" width="{PW}" height="3.5" rx="1.75" fill="#2a1c15"/>'
-            body += f'<rect x="{x}" y="{Y0+PH+9}" width="{PW*r["_progress"]:.1f}" height="3.5" rx="1.75" fill="{ACCENT}"/>\n  '
-            body += text("i800", r["_ep"], x, Y0 + PH + 28, 10.5, WHITE)
-            body += text("i600", "·  " + ago(r["_days"]), x + measure("i800", r["_ep"], 10.5) + 5, Y0 + PH + 28, 10.5, "#9b9b9b")
-            body += "\n  " + text("i600", blurb(r), x, Y0 + PH + 42, 9.5, "#8c8c8c")
+HEAD_H = 60   # height of the "Continue building" / "Top on GitHub" header strip
+
+def cut_points(n):
+    """x positions where the card is cut into one tile per poster (n tiles)."""
+    return [0] + [X0 + i * (PW + GAP) - 7 for i in range(1, n)] + [RW]
+
+def wrap_svg(w, h, tx, ty, inner):
+    """A slice of the full card: viewBox starts at (tx, ty) of the card, so slices line up seamlessly."""
+    frame = f'<rect x="0.5" y="0.5" width="{RW-1}" height="{RH-1}" rx="14" fill="#0a0807" stroke="#26221f"/>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            f'<g transform="translate({-tx},{-ty})">{frame}{inner}</g></svg>')
+
+def header_svg(title, sub):
     hw = measure("i900", title, 18, -0.2)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{RW}" height="{RH}" viewBox="0 0 {RW} {RH}">
-<rect x="0.5" y="0.5" width="{RW-1}" height="{RH-1}" rx="14" fill="#0a0807" stroke="#26221f"/>
-{text("i900", title, 29, 38, 18, WHITE, ls=-0.2)}
-{text("i600", sub, 29 + hw + 6, 38, 11, "#9b9b9b")}{body}
-</svg>'''
+    inner = text("i900", title, 29, 38, 18, WHITE, ls=-0.2) + text("i600", sub, 29 + hw + 6, 38, 11, "#9b9b9b")
+    return wrap_svg(RW, HEAD_H, 0, 0, inner)
+
+def poster_block(i, r, ranked):
+    x = X0 + i * (PW + GAP); body = poster(i, x, Y0, r, rank=(i + 1) if ranked else None)
+    if ranked:
+        lang = r.get("language") or "-"
+        body += "\n  " + star(x + 5, Y0 + PH + 20.5, 5.2, WHITE) + text("i800", str(r["stargazers_count"]), x + 15, Y0 + PH + 24, 11, WHITE)
+        body += text("i600", f"·  {lang}", x + 15 + measure("i800", str(r["stargazers_count"]), 11) + 5, Y0 + PH + 24, 10.5, "#9b9b9b")
+        body += "\n  " + text("i600", blurb(r), x, Y0 + PH + 40, 9.5, "#8c8c8c")
+    else:
+        body += f'\n  <rect x="{x}" y="{Y0+PH+9}" width="{PW}" height="3.5" rx="1.75" fill="#2a1c15"/>'
+        body += f'<rect x="{x}" y="{Y0+PH+9}" width="{PW*r["_progress"]:.1f}" height="3.5" rx="1.75" fill="{ACCENT}"/>\n  '
+        body += text("i800", r["_ep"], x, Y0 + PH + 28, 10.5, WHITE)
+        body += text("i600", "·  " + ago(r["_days"]), x + measure("i800", r["_ep"], 10.5) + 5, Y0 + PH + 28, 10.5, "#9b9b9b")
+        body += "\n  " + text("i600", blurb(r), x, Y0 + PH + 42, 9.5, "#8c8c8c")
+    return body
+
+def write_row(prefix, title, sub, repos):
+    """Writes <prefix>-header.svg and <prefix>-1..n.svg. Returns [(file, repo, width_px)] for the README."""
+    ranked = prefix == "top"; repos = repos[:4]; cuts = cut_points(len(repos)); a = OUT / "assets"
+    for old in a.glob(f"{prefix}-*.svg"): old.unlink()          # drop stale tiles if you now have fewer repos
+    (a / f"{prefix}-header.svg").write_text(header_svg(title, sub))
+    tiles = []
+    for i, r in enumerate(repos):
+        w = cuts[i + 1] - cuts[i]
+        (a / f"{prefix}-{i+1}.svg").write_text(wrap_svg(w, RH - HEAD_H, cuts[i], HEAD_H, poster_block(i, r, ranked)))
+        tiles.append((f"{prefix}-{i+1}.svg", r, w))
+    return tiles
 
 # ----------------------------------------------------------------- README ----
 SKILL = {"C": "c", "C++": "cpp", "C#": "cs", "Kotlin": "kotlin", "Python": "py", "HTML": "html", "CSS": "css",
@@ -276,9 +298,21 @@ SKILL = {"C": "c", "C++": "cpp", "C#": "cs", "Kotlin": "kotlin", "Python": "py",
          "Swift": "swift", "PHP": "php", "Ruby": "ruby", "Shell": "bash", "Lua": "lua", "Jupyter Notebook": "py",
          "Dockerfile": "docker", "SCSS": "sass", "Vue": "vue", "Svelte": "svelte"}
 
+def row_html(tiles, header, alt):
+    """Header strip + one clickable image per project. Percent widths keep the row responsive."""
+    raw = f"https://raw.githubusercontent.com/{USER}/{USER}/main/assets"
+    stamp = STAMP[0]
+    out = [f'<img src="{raw}/{header}?v={stamp}" alt="{alt}" width="100%" align="top"/><br>']
+    for f, r, w in tiles:
+        pct = math.floor(w / RW * 10000) / 100
+        out.append(f'<a href="{r["html_url"]}"><img src="{raw}/{f}?v={stamp}" alt="{md(r["name"])}" width="{pct}%" align="top"/></a>')
+    return out[0] + "\n" + "".join(out[1:])
+
+STAMP = [""]
+
 def md(s): return (s or "").replace("|", "\\|").replace("\n", " ").strip()
 
-def readme(m, stamp):
+def readme(m, stamp, tile_rows):
     u, L = m["user"], USER
     raw = f"https://raw.githubusercontent.com/{L}/{L}/main/assets"
     rows = "\n".join(
@@ -293,13 +327,13 @@ def readme(m, stamp):
     top = " · ".join(f"**{k}** {round(v*100/m['tb'])}%" for k, v in m["langs"][:4] if round(v * 100 / m["tb"]) >= 1)
     return f'''<div align="center">
 
-<img src="{raw}/hero-banner.svg?v={stamp}" alt="{md(u.get('name') or L)} - Now Streaming" width="100%"/>
+<a href="{u['html_url']}"><img src="{raw}/hero-banner.svg?v={stamp}" alt="{md(u.get('name') or L)} - Now Streaming" width="100%" align="top"/></a>
 
 **▶ [GitHub]({u['html_url']})**
 
-<img src="{raw}/continue-building.svg?v={stamp}" alt="Continue building" width="100%"/>
+{row_html(tile_rows['continue'], 'continue-header.svg', 'Continue building')}
 
-<img src="{raw}/top-on-github.svg?v={stamp}" alt="Top on GitHub" width="100%"/>
+{row_html(tile_rows['top'], 'top-header.svg', 'Top on GitHub')}
 
 </div>
 
@@ -337,10 +371,13 @@ def main():
     m = build_model(d)
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "hero-banner.svg").write_text(hero_svg(m))
-    (OUT / "assets" / "continue-building.svg").write_text(row_svg("Continue building", "most recently updated", m["recent"], False))
     top = sorted(m["repos"], key=lambda r: (-r["stargazers_count"], r["_days"]))
-    (OUT / "assets" / "top-on-github.svg").write_text(row_svg("Top on GitHub", "ranked by stars", top, True))
-    (OUT / "README.md").write_text(readme(m, m["now"].strftime("%Y%m%d%H")))
+    for legacy in ("continue-building.svg", "top-on-github.svg"):   # single-image versions from before links existed
+        (OUT / "assets" / legacy).unlink(missing_ok=True)
+    rows = {"continue": write_row("continue", "Continue building", "most recently updated", m["recent"]),
+            "top": write_row("top", "Top on GitHub", "ranked by stars", top)}
+    STAMP[0] = m["now"].strftime("%Y%m%d%H%M")
+    (OUT / "README.md").write_text(readme(m, STAMP[0], rows))
     print("generated:", len(m["repos"]), "repos,", m["total"], "contributions")
 
 if __name__ == "__main__":
