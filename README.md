@@ -1,41 +1,19 @@
-<div align="center">
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=9992afa2"><img src="profile/cards/header-light.svg?v=9992afa2" alt="ARAF - header" width="100%" align="top"></picture></p>
 
-<a href="https://github.com/MahiAlAraf"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/hero-banner.svg?v=202612150919" alt="Mahi Al Araf - Now Streaming" width="100%" align="top"/></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=9992afa2"><img src="profile/cards/about-light.svg?v=9992afa2" alt="About me as a git log" width="100%" align="top"></picture></p>
 
-**▶ [GitHub](https://github.com/MahiAlAraf)**
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=9992afa2"><img src="profile/cards/stack-light.svg?v=9992afa2" alt="Tech stack" width="100%" align="top"></picture></p>
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-header.svg?v=202612150919" alt="Continue building" width="100%" align="top"/><br>
-<a href="https://github.com/MahiAlAraf/cracked-app"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-1.svg?v=202612150919" alt="cracked-app" width="26.35%" align="top"/></a><a href="https://github.com/MahiAlAraf/Fitz"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-2.svg?v=202612150919" alt="Fitz" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/Last-signal"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-3.svg?v=202612150919" alt="Last-signal" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/CODE-QUEST-"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/continue-4.svg?v=202612150919" alt="CODE-QUEST-" width="26.11%" align="top"/></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=9992afa2"><img src="profile/cards/stats-light.svg?v=9992afa2" alt="GitHub stats" width="49%" align="top"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=9992afa2"><img src="profile/cards/languages-light.svg?v=9992afa2" alt="Language breakdown" width="49%" align="top"></picture></p>
 
-<img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-header.svg?v=202612150919" alt="Top on GitHub" width="100%" align="top"/><br>
-<a href="https://github.com/MahiAlAraf/Fitz"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-1.svg?v=202612150919" alt="Fitz" width="26.35%" align="top"/></a><a href="https://github.com/MahiAlAraf/Last-signal"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-2.svg?v=202612150919" alt="Last-signal" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/cracked-app"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-3.svg?v=202612150919" alt="cracked-app" width="23.76%" align="top"/></a><a href="https://github.com/MahiAlAraf/CODE-QUEST-"><img src="https://raw.githubusercontent.com/MahiAlAraf/MahiAlAraf/main/assets/top-4.svg?v=202612150919" alt="CODE-QUEST-" width="26.11%" align="top"/></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=9992afa2"><img src="profile/cards/streak-light.svg?v=9992afa2" alt="Contribution streak" width="100%" align="top"></picture></p>
 
-</div>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg?v=9992afa2"><img src="profile/cards/projects-heading-light.svg?v=9992afa2" alt="Projects" width="100%" align="top"></picture></p>
 
-## Episodes
+<p align="center"><a href="https://github.com/MahiAlAraf/Fitz_for_CS50P"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=9992afa2"><img src="profile/cards/project-1-light.svg?v=9992afa2" alt="Project: Fitz_for_CS50P" width="49%" align="top"></picture></a> <a href="https://github.com/MahiAlAraf/cracked-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=9992afa2"><img src="profile/cards/project-2-light.svg?v=9992afa2" alt="Project: cracked-app" width="49%" align="top"></picture></a></p>
 
-| Episode | Title | Logline | Stars |
-| :--- | :--- | :--- | :---: |
-| S1:E1 | **[Fitz](https://github.com/MahiAlAraf/Fitz)** | A media recommendation application | 1 |
-| S1:E2 | **[Last-signal](https://github.com/MahiAlAraf/Last-signal)** | Link for Last Signal,  free server may take a little time to load | 1 |
-| S1:E3 | **[cracked-app](https://github.com/MahiAlAraf/cracked-app)** | Study helper app for CSE students: courses, offline compiler, handwriting generator, daily quiz and certificates. Kotlin + Jetpack Compose. | 0 |
-| S1:E4 | **[CODE-QUEST-](https://github.com/MahiAlAraf/CODE-QUEST-)** | C programing learning and Practicing game | 0 |
+<p align="center"><a href="https://github.com/MahiAlAraf/Fitz"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg?v=9992afa2"><img src="profile/cards/project-3-light.svg?v=9992afa2" alt="Project: Fitz" width="49%" align="top"></picture></a> <a href="https://github.com/MahiAlAraf/Last-signal"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg?v=9992afa2"><img src="profile/cards/project-4-light.svg?v=9992afa2" alt="Project: Last-signal" width="49%" align="top"></picture></a></p>
 
-## Cast
+<p align="center"><a href="https://instagram.com/mahi_ml_araf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg?v=9992afa2"><img src="profile/cards/link-1-light.svg?v=9992afa2" alt="Instagram: @mahi_ml_araf" width="23%" align="top"></picture></a> <a href="https://github.com/MahiAlAraf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg?v=9992afa2"><img src="profile/cards/link-2-light.svg?v=9992afa2" alt="GitHub: MahiAlAraf" width="23%" align="top"></picture></a> <a href="https://www.linkedin.com/in/al-araf-061582424"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg?v=9992afa2"><img src="profile/cards/link-3-light.svg?v=9992afa2" alt="LinkedIn: in/al-araf-061582424" width="23%" align="top"></picture></a> <a href="mailto:alaraf212952@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg?v=9992afa2"><img src="profile/cards/link-4-light.svg?v=9992afa2" alt="Email: alaraf212952@gmail.com" width="23%" align="top"></picture></a></p>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=c,kotlin,py,html,css,js,java&perline=7" alt="Tech stack"/>
-</p>
-
-## Ratings
-
-| Contributions (last year) | Current streak | Longest streak | Stars | Repositories |
-| :---: | :---: | :---: | :---: | :---: |
-| **364** | **3 days** | **4 days** | **2** | **4** |
-
-<sub>Top languages</sub><br>
-**C** 57% · **Kotlin** 39% · **Python** 2% · **HTML** 1%
-
----
-
-<sub>Now Streaming · new episodes as you push</sub>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=9992afa2"><img src="profile/cards/footer-light.svg?v=9992afa2" alt="git push origin main" width="100%" align="top"></picture></p>

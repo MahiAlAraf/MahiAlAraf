@@ -1,0 +1,115 @@
+{
+  "username": "MahiAlAraf",
+  "shortName": "ARAF",
+  "role": "CSE student, aspiring AI/ML engineer",
+  "location": "Dhaka, Bangladesh",
+  "photo": {
+    "file": "profile/avatar.jpg",
+    "crop": {
+      "left": 665,
+      "top": 112,
+      "size": 435
+    },
+    "mask": {
+      "rx": 0.42,
+      "ry": 0.47
+    }
+  },
+  "about": [
+    {
+      "message": "building: Cracked App, a study helper for CSE students",
+      "date": "today"
+    },
+    {
+      "message": "learning: the foundations of AI and machine learning",
+      "date": "this week"
+    },
+    {
+      "message": "shipped: Code Quest, a C learning and practice game",
+      "date": "this semester"
+    },
+    {
+      "message": "started: CSE at East West University",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    "C",
+    "Kotlin",
+    "Python",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Java",
+    "Git",
+    "GitHub",
+    "Android Studio",
+    "Jetpack Compose"
+  ],
+  "projects": {
+    "count": 4,
+    "overrides": {
+      "cracked-app": {
+        "description": "Study helper app for CSE students: courses, offline compiler, handwriting generator, daily quiz and certificates.",
+        "tags": [
+          "android",
+          "jetpack-compose",
+          "education"
+        ],
+        "language": "Kotlin"
+      },
+      "Fitz": {
+        "description": "A media recommendation app with honest title reviews and a quiz-based picker.",
+        "tags": [
+          "movies",
+          "recommendations",
+          "python"
+        ],
+        "language": "Python"
+      },
+      "Last-signal": {
+        "description": "A space-themed take on Fitz, built for the NASA Space Apps challenge.",
+        "tags": [
+          "nasa-space-apps",
+          "web"
+        ],
+        "language": "HTML"
+      },
+      "CODE-QUEST-": {
+        "description": "A C programming learning and practice game.",
+        "tags": [
+          "c",
+          "game",
+          "education"
+        ],
+        "language": "C"
+      }
+    }
+  },
+  "links": [
+    {
+      "type": "instagram",
+      "label": "Instagram",
+      "handle": "@mahi_ml_araf",
+      "url": "https://instagram.com/mahi_ml_araf"
+    },
+    {
+      "type": "github",
+      "label": "GitHub",
+      "handle": "MahiAlAraf",
+      "url": "https://github.com/MahiAlAraf"
+    },
+    {
+      "type": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/al-araf-061582424",
+      "url": "https://www.linkedin.com/in/al-araf-061582424"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "handle": "alaraf212952@gmail.com",
+      "url": "mailto:alaraf212952@gmail.com"
+    }
+  ]
+}
