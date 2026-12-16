@@ -5,7 +5,7 @@ on:
     - cron: "17 */6 * * *"      # every 6 hours
   workflow_dispatch:             # "Run workflow" button
   push:
-    branches: [main]
+    branches: [main, squares-redesign]   # squares-redesign: temporary, for testing before the merge
     paths:
       - "profile/**"
       - "!profile/cards/**"
