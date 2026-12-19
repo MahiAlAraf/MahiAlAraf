@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { THEMES } from "./lib/theme.mjs";
 import { sampleData } from "./lib/sample.mjs";
+import { findPhoto } from "./lib/face.mjs";
 import { headerCard, aboutCard, stackCard } from "./lib/cards-top.mjs";
 import { statsCard, languagesCard, streakCard } from "./lib/cards-data.mjs";
 import { projectsHeadingCard, projectCard, linkCard, footerCard } from "./lib/cards-bottom.mjs";

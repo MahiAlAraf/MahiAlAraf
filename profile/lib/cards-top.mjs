@@ -3,7 +3,7 @@ import * as si from "simple-icons";
 import { Ctx, CYCLE, charW } from "./svg.mjs";
 import { shades } from "./theme.mjs";
 import { spell } from "./pixelfont.mjs";
-import { faceGrid } from "./face.mjs";
+import { faceGrid, findPhoto } from "./face.mjs";
 import { hash32, rng, shortHash, esc } from "./util.mjs";
 
 // ---------------------------------------------------------------- 1. header
@@ -14,7 +14,7 @@ export async function headerCard({ theme, config, root }) {
   let body = ctx.frame(W, H);
 
   // Left: the photo, redrawn as a 40x40 grid of rounded squares in 7 shades.
-  const grid = await faceGrid(`${root}/${config.photo.file}`, config.photo, theme.name);
+  const grid = await faceGrid(findPhoto(root, config.photo), config.photo, theme.name);
   const shade = shades(theme, 7);
   const pitch = 9.5, size = 8.3, fx = 40, fy = 20;
   let faceCss = "";
