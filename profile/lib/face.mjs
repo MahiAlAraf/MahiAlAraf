@@ -52,7 +52,53 @@ async function analyse(file) {
   return { transparent, width, height, box: { minX, minY, maxX, maxY }, headX: n ? sumX / n : (minX + maxX) / 2 };
 }
 
+// A logo is not a face: its transparent outline becomes the shape, drawn in solid squares.
+// The thin dark lines inside the logo are kept as darker squares so the letters stay readable.
+async function logoGrid(file, photo, themeName, shadeList) {
+  const info = await analyse(file);
+  const rotated = await sharp(file).rotate().toBuffer({ resolveWithObject: true });
+  const k = rotated.info.width / info.width;
+  const bw = (info.box.maxX - info.box.minX + 1) * k, bh = (info.box.maxY - info.box.minY + 1) * k;
+  const side = Math.round(Math.max(bw, bh) * (photo.logoPadding ?? 1.02));
+  const cx = ((info.box.minX + info.box.maxX) / 2) * k, cy = ((info.box.minY + info.box.maxY) / 2) * k;
+  const pad = side;
+  const padded = await sharp(rotated.data).ensureAlpha()
+    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png().toBuffer();
+  const SUB = 10;                                   // sample every square at 10x10 points
+  const { data } = await sharp(padded)
+    .extract({ left: Math.round(cx - side / 2) + pad, top: Math.round(cy - side / 2) + pad, width: side, height: side })
+    .resize(SIZE * SUB, SIZE * SUB, { fit: "fill", kernel: "lanczos3" })
+    .raw().toBuffer({ resolveWithObject: true });
+
+  const dark = themeName === "dark";
+  const grid = [];
+  for (let r = 0; r < SIZE; r++) {
+    const row = [];
+    for (let c = 0; c < SIZE; c++) {
+      let opaque = 0, line = 0;
+      for (let y = 0; y < SUB; y++) {
+        for (let x = 0; x < SUB; x++) {
+          const i = ((r * SUB + y) * SIZE * SUB + (c * SUB + x)) * 4;
+          if (data[i + 3] > 128) {
+            opaque++;
+            if (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2] < 190) line++;
+          }
+        }
+      }
+      if (opaque < SUB * SUB * 0.22) { row.push(-1); continue; }          // mostly empty: background square
+      if (line / opaque >= 0.3) { row.push(dark ? 2 : 6); continue; }   // part of an outline: dark square
+      const g = 1 - (r + c) / (2 * SIZE - 2);                            // soft light from the top-left
+      const lift = g > 0.66 ? 2 : g > 0.33 ? 1 : 0;
+      row.push(dark ? 4 + lift : 3 + lift);
+    }
+    grid.push(row);
+  }
+  return grid;
+}
+
 export async function faceGrid(file, photo, themeName) {
+  if (photo.mode === "logo") return logoGrid(file, photo, themeName);
   const info = await analyse(file);
   let pipeline;
   let useAlpha = false;
