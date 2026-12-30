@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { THEMES } from "./lib/theme.mjs";
+import { buildThemes } from "./lib/theme.mjs";
 import { sampleData } from "./lib/sample.mjs";
 import { findPhoto } from "./lib/face.mjs";
 import { headerCard, aboutCard, stackCard } from "./lib/cards-top.mjs";
@@ -13,6 +13,8 @@ import { projectsHeadingCard, projectCard, linkCard, footerCard } from "./lib/ca
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const config = JSON.parse(fs.readFileSync(path.join(root, "profile/config.json"), "utf8"));
+const colors = JSON.parse(fs.readFileSync(path.join(root, "profile/colors.json"), "utf8"));
+const THEMES = buildThemes(colors);
 const dataFile = path.join(root, "profile/data/github.json");
 const data = fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, "utf8")) : sampleData(config);
 console.log(data.sample ? "Using SAMPLE data (no fetched data found)." : `Using real data fetched ${data.fetchedAt}.`);
