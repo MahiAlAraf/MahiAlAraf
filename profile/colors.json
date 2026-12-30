@@ -1,5 +1,5 @@
 {
-  "accent": "#E1141A",
+  "accent": "#2F6FEB",
   "dark":  { "card": "auto", "border": "auto", "text": "auto", "textMuted": "auto" },
   "light": { "card": "auto", "border": "auto", "text": "auto", "textMuted": "auto" }
 }
